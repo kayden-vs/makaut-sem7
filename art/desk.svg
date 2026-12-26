@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 230" fill="none" stroke="#24362f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <pattern id="p" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0v5" stroke-width="1.2" opacity=".55"/></pattern>
+ <pattern id="q" width="2" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h2" stroke-width="1" opacity=".37"/></pattern>
+ <g id="star" fill="#ffbf45"><path d="M0-11Q1-1 9 0Q1 1 0 11Q-1 1-9 0Q-1-1 0-11Z" stroke-width="1.6"/></g>
+ <g id="book">
+  <path d="M11 30L82 2l138 8c8 0 10 4 9 9l-4 25 3 5-76 28L11 67Q-1 66 0 48T11 30Z" fill="currentColor"/>
+  <path d="M154 42l71-28q-5 16-1 30l-70 26-6-5-1-16Z" fill="#fffae9"/>
+  <path d="M153 47l63-24m-60 29 40-15m-39 22 64-24m-67 30 25-10m9-3 31-12" stroke-width="1" opacity=".65"/>
+  <path d="M11 30l144 9q-12 19-3 38M155 39l71-27"/>
+  <path d="M5 56l142 10 5 11L9 67Q3 66 5 56Z" stroke="none" fill="url(#p)"/>
+  <path d="M14 35l124 8" stroke="#fff7e0" opacity=".7"/>
+  <path d="M21 32q-9 13-3 35m9-34q-8 14-3 34m110-28q-8 15-3 36m-4-37q-7 16-2 36"/>
+ </g>
+</defs>
+<path stroke="none" fill="#b8b191" opacity=".28" d="M47 194q15-12 171-16t220 14q18 12-65 16l-162 2q-202-1-164-16Z"/>
+<path d="M62 197l358-3m-259 9h139m37-2h37M40 190h46m332 8h22m-405 0h9" stroke-width="1.6"/>
+<path fill="url(#p)" stroke="none" d="M59 186l219-11 118 8 20 13-285 7z"/>
+<use href="#book" transform="translate(75 131) rotate(-4) scale(.99)" color="#639782"/>
+<path d="M117 172l69 0" stroke="#f9e6a9" stroke-width="4"/>
+<use href="#book" transform="translate(97 83) rotate(2) scale(.94)" color="#f1ae41"/>
+<path fill="#fff0bc" d="M143 129l59 6-1 14-60-6Z"/><path d="M150 135l42 5" stroke-width="1.4"/>
+<path d="M261 139q4 20 0 34l11-11 9 4q3-15 0-35z" fill="#d7604e"/>
+<use href="#book" transform="translate(65 57) rotate(-6) scale(.95)" color="#adb2dc"/>
+<path d="M105 102l62-3m-60 8 44-2" stroke-width="1.8"/>
+<path d="M63 103q0-7 6-10m-5 19 3 4m27 11q-2 10 3 16" stroke-width="1.4"/>
+<!-- coffee and glazed ceramic -->
+<path d="M388 119c48-36 58 36 0 42l-3-12c38-7 38-47 3-17z" fill="#8db7a1"/>
+<path d="M390 147q29-7 25-27" stroke-width="1.3"/>
+<path d="M302 109q0 77 29 82c14 3 43 3 54-10q11-13 11-72Z" fill="#9ec9b3"/>
+<path d="M362 191q22-15 22-74l12-7q1 77-24 79z" stroke="none" fill="url(#p)"/>
+<ellipse cx="349" cy="109" rx="47" ry="13" fill="#fffaec"/>
+<path d="M310 116q26-19 78-1-37 13-78 1Z" fill="#47392e"/>
+<path d="M311 128q0 16 5 25m2 6 2 4" stroke="#fff6d7" stroke-width="3.3"/>
+<path d="M349 167c-30-15-13-30-2-19 9-16 26-2 2 19z" fill="#fcf1d4"/>
+<path d="M341 79c-17-21 17-21 2-42m16 52c18-21-16-20 3-38m-40 35q-7-8-1-16" stroke-width="2" opacity=".75"/>
+<!-- pencil -->
+<g transform="translate(216 211) rotate(-6)">
+<path d="M0 0l23-7h106q10 6 0 14H23Z" fill="#ffce62"/>
+<path d="M23-7l-3 5 4 4-1 5L0 0Z" fill="#f8dbaf"/><path d="M0 0l10-3-1 6Z" fill="#24362f"/>
+<path d="M22-2h88m-86 5h86" stroke-width="1.3"/>
+<path d="M115-7h15q10 6 0 14h-15z" fill="#e98974"/><path d="M108-7h11V7h-11z" fill="#abc8b9"/>
+</g>
+<use href="#star" x="76" y="45"/><use href="#star" x="290" y="32"/><use href="#star" x="442" y="92"/>
+<path d="M50 88C-5 96 7 147 34 132s-19-31-4 3q5 13 25 19M390 73q28-21 11-23c-18-3 5 32 38 4" stroke-dasharray="4 6" stroke-width="1.8"/>
+<path d="M112 57l-9-9m24 4-5-19m19 15 2-12m279 128 10 4m-13 4 4 6"/>
+</svg>
