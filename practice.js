@@ -1,5 +1,30 @@
 // Small, self-contained examples keyed to the lessons that introduce them.
 const demos={
+ 'ml-1-lessons-3':{
+  title:'Who would you trust tomorrow?',
+  prompt:'Asha calls every dry day busy. Ravi only calls the two dates he stored busy. Each wrong decision costs one point.',
+  labels:['Five training days','Three unseen days'],
+  draw(i){
+   const rows=i?['Dry · busy','Wet · quiet','Dry · busy']:['Dry · busy','Dry · busy','Wet · quiet','Wet · quiet','Dry · quiet']
+   let a=0,r=0
+   const cells=rows.map((day,j)=>{
+    const busy=day.endsWith('busy')
+    const x=Number(day.startsWith('Dry')!==busy),y=Number((!i&&j<2)!==busy)
+    a+=x;r+=y
+    return `<span>${day}</span><b class="${x?'chosen':''}">${x}</b><b class="${y?'chosen':''}">${y}</b>`
+   }).join('')
+   return `<div class="matrix"><span>Actual day</span><span>Asha’s loss</span><span>Ravi’s loss</span>${cells}<strong>Average</strong><strong>${a}/${rows.length}</strong><strong>${r}/${rows.length}</strong></div>`+
+    (i?'Ravi misses both busy days. Asha wins on these three examples. More unseen days would give us a better estimate of how often each rule fails.':'Ravi wins on the days he studied. Before switching, predict what he will say on a new dry Monday.')
+  }
+ },
+ 'ml-1-lessons-4':{
+  title:'Can one shift cover these times?',
+  prompt:'Tap a time to switch between yes and no. Both ends of a shift count. Try every pattern on two points, then add the middle point. Can you find the one pattern that defeats a continuous shift?',
+  labels:['Two points','Three points'],
+  draw(i){
+   return `<div class="shift">${(i?['Noon','1 pm','2 pm']:['Noon','2 pm']).map(t=>`<button type="button" class="button" data-time="${t}" aria-pressed="true">${t} · Yes</button>`).join('')}</div><p class="shiftResult">Work from noon to 2 pm. All selected times fit.</p>`
+  }
+ },
  'ml-3-lessons-0':{
   title:'Fit the line by eye',
   prompt:'All three lines pass through the averages (2, 4). Which slope gives the smallest total squared error?',
@@ -32,11 +57,11 @@ const demos={
  },
  'ml-3-lessons-3':{
   title:'Which pile goes underneath?',
-  prompt:'There are 100 emails. Of 20 spam emails, 12 say “offer”. Of 80 ordinary emails, 18 say “offer”.',
-  labels:['Spam given offer','Offer given spam'],
+  prompt:'Of 100 orders, 20 were late. It rained during 12 of the late orders and 18 of the 80 on-time orders.',
+  labels:['Late given rain','Rain given late'],
   draw(i){
-   return `<div class="matrix"><span></span><span>Offer</span><span>No offer</span><span>Spam</span><b class="hit">12</b><b class="${i?'chosen':''}">8</b><span>Ordinary</span><b class="${!i?'chosen':''}">18</b><b>62</b></div>`+
-   (i?'Keep the spam row. Of those 20 emails, 12 contain “offer”. <strong>12 ÷ (12 + 8) = 60%.</strong>':'Keep the offer column. Of those 30 emails, 12 are spam. <strong>12 ÷ (12 + 18) = 40%.</strong>')
+   return `<div class="matrix"><span></span><span>Rain</span><span>Dry</span><span>Late</span><b class="hit">12</b><b class="${i?'chosen':''}">8</b><span>On time</span><b class="${!i?'chosen':''}">18</b><b>62</b></div>`+
+   (i?'Read across the late row. It rained during 12 of those 20 orders. <strong>12 ÷ (12 + 8) = 60%.</strong>':'Read down the rain column. Of those 30 orders, 12 were late. <strong>12 ÷ (12 + 18) = 40%.</strong>')
   }
  },
  'ml-3-lessons-6':{
@@ -116,6 +141,23 @@ function demo(key){
  return `<div class="demo" data-demo="${key}"><h3>${d.title}</h3><p>${d.prompt}</p><div class="row">${d.labels.map((label,i)=>`<button class="button" aria-pressed="${i===sel}" data-option="${i}">${label}</button>`).join('')}</div><div class="worked" aria-live="polite">${d.draw(sel)}</div></div>`
 }
 document.addEventListener('click',e=>{
+ const time=e.target.closest('[data-time]')
+ if(time){
+  const yes=time.getAttribute('aria-pressed')!=='true'
+  time.setAttribute('aria-pressed',yes)
+  time.textContent=time.dataset.time+' · '+(yes?'Yes':'No')
+  const panel=time.closest('.worked')
+  const times=[...panel.querySelectorAll('[data-time]')]
+  const chosen=times.filter(b=>b.getAttribute('aria-pressed')==='true')
+  const first=chosen[0],last=chosen.at(-1)
+  let msg
+  if(!chosen.length)msg='Start after 2 pm. None of the marked times is covered.'
+  else if(chosen.length===1)msg='Work for 30 minutes starting at '+first.dataset.time.toLowerCase()+'. Only that time is covered.'
+  else if(times.indexOf(last)-times.indexOf(first)+1!==chosen.length)msg='Impossible. Every shift covering noon and 2 pm also covers 1 pm. This single missing pattern rules out shattering these three points.'
+  else msg='Work from '+first.dataset.time.toLowerCase()+' to '+last.dataset.time.toLowerCase()+'. That covers exactly the selected times.'
+  panel.querySelector('.shiftResult').textContent=msg
+  return
+ }
  const button=e.target.closest('[data-option]')
  if(!button)return
  const box=button.closest('[data-demo]')

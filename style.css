@@ -429,3 +429,7 @@ body.scrolled .backTop{display:flex}
  aside{position:static}
  #unitmenu>div{position:relative}
 }
+.shift{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.shift .button{flex:1;padding-inline:4px}
+.shift .button[aria-pressed=false]{border-style:dashed}
+.demo .shiftResult{margin-bottom:2px}
